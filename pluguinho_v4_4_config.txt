@@ -1,0 +1,290 @@
+{
+  "v": "3.16",
+  "waitTimeout": 8000,
+  "theme": "glass",
+  "width": "normal",
+  "language": "Eng",
+  "appMode": "update",
+  "categories": [
+    {
+      "name": "global",
+      "color": "#303846"
+    },
+    {
+      "name": "EXO",
+      "color": "#2a6289"
+    },
+    {
+      "name": "SPO / ODB",
+      "color": "#0f6b3f"
+    },
+    {
+      "name": "DP",
+      "color": "#55358a"
+    },
+    {
+      "name": "Teams",
+      "color": "#6264a7"
+    },
+    {
+      "name": "Office",
+      "color": "#8a5a10"
+    },
+    {
+      "name": "Outros",
+      "color": "#6b1f1f"
+    }
+  ],
+  "descriptionsOn": false,
+  "agentName": "Johny Silva",
+  "agentEmail": "",
+  "firstRunDone": true,
+  "automations": [
+    {
+      "id": "id_uvd30h4_moomv0wj",
+      "name": "Atualizar",
+      "steps": [
+        {
+          "type": "find_var",
+          "selector": "",
+          "value": "",
+          "targetVar": "country",
+          "selectors": [],
+          "delay": 1200
+        }
+      ]
+    },
+    {
+      "id": "id_myoru1y_moomv0wj",
+      "name": "Copy-all",
+      "steps": [
+        {
+          "type": "focus_block",
+          "selector": "textarea#fi-msg",
+          "value": "",
+          "targetVar": "",
+          "selectors": [],
+          "delay": 1200
+        }
+      ]
+    },
+    {
+      "id": "id_72lqwa5_moojt2z4",
+      "name": "Nova Automação",
+      "steps": [
+        {
+          "type": "find_var",
+          "selector": "button#btn-reset-counter",
+          "value": "",
+          "targetVar": "primary_phone",
+          "selectors": [],
+          "delay": 1200
+        },
+        {
+          "type": "find_var",
+          "selector": "div#sec-forms > div.panel-header:nth-of-type(1) > span.panel-tag.tag-green:nth-of-type(2)",
+          "value": "",
+          "targetVar": "",
+          "selectors": [],
+          "delay": 1200
+        }
+      ]
+    },
+    {
+      "id": "id_daev563_moolt90k",
+      "name": "Nova Automação",
+      "steps": [
+        {
+          "type": "find_var",
+          "selector": "div#sec-forms > div.panel-header:nth-of-type(1) > span.panel-title:nth-of-type(1)",
+          "value": "",
+          "targetVar": "primary_email",
+          "selectors": [],
+          "delay": 1200
+        },
+        {
+          "type": "find_var",
+          "selector": "button#btn-increment",
+          "value": "",
+          "targetVar": "primary_name",
+          "selectors": [],
+          "delay": 1200
+        },
+        {
+          "type": "find_var",
+          "selector": "div#sec-forms > div.panel-header:nth-of-type(1) > span.panel-tag.tag-green:nth-of-type(2)",
+          "value": "",
+          "targetVar": "affected_email",
+          "selectors": [],
+          "delay": 1200
+        },
+        {
+          "type": "find_var",
+          "selector": "div#sec-forms > div.panel-body:nth-of-type(2) > div.grid-2:nth-of-type(1) > div:nth-of-type(1) > div.form-group:nth-of-type(2) > label.form-label:nth-of-type(1)",
+          "value": "",
+          "targetVar": "affected_site",
+          "selectors": [],
+          "delay": 1200
+        },
+        {
+          "type": "find_var",
+          "selector": "div#counter",
+          "value": "",
+          "targetVar": "primary_name",
+          "selectors": [],
+          "delay": 1200
+        }
+      ]
+    }
+  ],
+  "disambiguations": [],
+  "checksOn": true,
+  "checks": [
+    {
+      "id": "id_z7omqbu_moojsrs0",
+      "name": "Contato Primário",
+      "vars": [
+        "primary_name",
+        "primary_email",
+        "primary_phone"
+      ]
+    },
+    {
+      "id": "id_3u5po0t_moolji4k",
+      "name": "Novo check",
+      "vars": [
+        "affected_site",
+        "tenant_id"
+      ]
+    }
+  ],
+  "copilotHubOn": true,
+  "showVarsBlock": true,
+  "visibleVars": [
+    "primary_name",
+    "primary_email",
+    "primary_phone",
+    "affected_site"
+  ],
+  "varOrder": [
+    "case_name",
+    "affected_email",
+    "primary_name",
+    "primary_email",
+    "primary_phone",
+    "affected_site",
+    "company_id",
+    "tenant_id",
+    "country",
+    "domain",
+    "mvn",
+    "reg"
+  ],
+  "cases": {
+    "default": {
+      "id": "default",
+      "name": "Caso Padrão",
+      "vars": {},
+      "updatedAt": ""
+    }
+  },
+  "caseId": "default",
+  "vars": {
+    "primary_phone": "Reset",
+    "": "INPUTS"
+  },
+  "parts": {
+    "email": {
+      "content": [],
+      "steps": [
+        "id_clrj180_moojsrs0_s"
+      ],
+      "signature": []
+    },
+    "note": {
+      "content": [],
+      "steps": [],
+      "signature": []
+    }
+  },
+  "email": [
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_clrj180_moojsrs0_c",
+      "category": "content",
+      "slot": "content",
+      "content": "Hello {{primary_name}},\n\nThank you for contacting Microsoft Support.",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_clrj180_moojsrs0_s",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "Steps performed:\n1.\n2.\n3.",
+      "signature": ""
+    },
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_clrj180_moojsrs0_g",
+      "category": "signature",
+      "slot": "signature",
+      "content": "",
+      "steps": "",
+      "signature": "Best regards,\n{{agent_name}}"
+    },
+    {
+      "id": "id_5crfnmk_mooksq12",
+      "name": "Favorito email",
+      "fav": true,
+      "scope": "global",
+      "category": "content",
+      "slot": "content",
+      "content": "Hello {{primary_name}},<br><b><br>Thank you for contacting Microsoft S</b>upport.<br><br>Steps performed:<br>1.<br>2.<br>3.",
+      "steps": "",
+      "signature": ""
+    }
+  ],
+  "note": [
+    {
+      "name": "Nota padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_pvs1vgu_moojsrs0_c",
+      "category": "content",
+      "slot": "content",
+      "content": "Customer: {{primary_name}}<br>Email: {{primary_email}}<br>Phone: {{primary_phone}}",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "name": "Nota padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_pvs1vgu_moojsrs0_s",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "Actions taken:\n1.\n2.\n3.",
+      "signature": ""
+    }
+  ],
+  "varMeta": [
+    {
+      "key": "mvn",
+      "label": "vn"
+    },
+    {
+      "key": "reg",
+      "label": "erg"
+    }
+  ]
+}

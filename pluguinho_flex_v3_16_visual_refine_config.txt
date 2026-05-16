@@ -1,0 +1,245 @@
+{
+  "v": "3.16",
+  "theme": "dark",
+  "width": "normal",
+  "language": "Por",
+  "categories": [
+    {
+      "name": "global",
+      "color": "#303846"
+    },
+    {
+      "name": "EXO",
+      "color": "#2a6289"
+    },
+    {
+      "name": "SPO / ODB",
+      "color": "#0f6b3f"
+    },
+    {
+      "name": "DP",
+      "color": "#55358a"
+    },
+    {
+      "name": "Teams",
+      "color": "#6264a7"
+    },
+    {
+      "name": "Office",
+      "color": "#8a5a10"
+    },
+    {
+      "name": "Outros",
+      "color": "#6b1f1f"
+    }
+  ],
+  "descriptionsOn": false,
+  "agentName": "rthjrjy",
+  "agentEmail": "",
+  "firstRunDone": true,
+  "automations": [
+    {
+      "id": "id_fmy4psw_moog08lz",
+      "name": "Nova Automação",
+      "steps": [
+        {
+          "type": "click",
+          "selector": "button#btn-increment",
+          "value": "",
+          "targetVar": ""
+        },
+        {
+          "type": "focus_block",
+          "selector": "input#fi-name",
+          "value": "",
+          "targetVar": ""
+        },
+        {
+          "type": "paste",
+          "selector": "",
+          "value": "email_id_jb8m5ci_moofewu0_c",
+          "targetVar": ""
+        },
+        {
+          "type": "focus_block",
+          "selector": "input#fi-pass",
+          "value": "",
+          "targetVar": ""
+        },
+        {
+          "type": "paste",
+          "selector": "",
+          "value": "var_primary_email",
+          "targetVar": ""
+        }
+      ]
+    },
+    {
+      "id": "id_hraqj64_moog1vhi",
+      "name": "Nova Automação",
+      "steps": [
+        {
+          "type": "paste",
+          "selector": "",
+          "value": "",
+          "targetVar": ""
+        },
+        {
+          "type": "find_var",
+          "selector": "input#tc-name",
+          "value": "",
+          "targetVar": "country"
+        }
+      ]
+    }
+  ],
+  "checksOn": true,
+  "checks": [
+    {
+      "id": "id_c2adead_moofewu0",
+      "name": "Contato Primário",
+      "vars": [
+        "primary_name",
+        "primary_email",
+        "primary_phone"
+      ]
+    },
+    {
+      "id": "id_9yneeks_moog3g3q",
+      "name": "Novo check",
+      "vars": []
+    },
+    {
+      "id": "id_ygsvs4b_moog4n1y",
+      "name": "Novo check",
+      "vars": [
+        "affected_email",
+        "affected_site"
+      ]
+    }
+  ],
+  "copilotHubOn": true,
+  "showVarsBlock": true,
+  "visibleVars": [
+    "primary_name",
+    "primary_email",
+    "primary_phone",
+    "affected_email",
+    "affected_site"
+  ],
+  "cases": {},
+  "caseId": "",
+  "vars": {
+    "case_name": "rtg",
+    "primary_name": "",
+    "primary_email": "wr4g",
+    "primary_phone": "w4trg2",
+    "affected_email": "",
+    "affected_site": "4g42g",
+    "company_id": "",
+    "billing_account_id": "",
+    "tenant_id": "",
+    "tenant_guid": "",
+    "country": "1777731128162",
+    "domain": "",
+    "subscriptions_imported": "",
+    "admins_imported": "",
+    "domains_imported": ""
+  },
+  "parts": {
+    "email": {
+      "content": "",
+      "steps": "",
+      "signature": ""
+    },
+    "note": {
+      "content": [
+        "id_dxvfn0q_moofewu0_c"
+      ],
+      "steps": [
+        "id_orjh7qa_mooflf1z"
+      ],
+      "signature": []
+    }
+  },
+  "email": [
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_jb8m5ci_moofewu0_c",
+      "category": "content",
+      "slot": "content",
+      "content": "Hello {{primary_name}},\n\nThank you for contacting Microsoft Support.",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_jb8m5ci_moofewu0_s",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "Steps performed:\n1.\n2.\n3.",
+      "signature": ""
+    },
+    {
+      "name": "Email padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_jb8m5ci_moofewu0_g",
+      "category": "signature",
+      "slot": "signature",
+      "content": "",
+      "steps": "",
+      "signature": "Best regards,\n{{agent_name}}"
+    }
+  ],
+  "note": [
+    {
+      "name": "Nota padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_dxvfn0q_moofewu0_c",
+      "category": "content",
+      "slot": "content",
+      "content": "Customer: {{primary_name}}\nEmail: {{primary_email}}\nPhone: {{primary_phone}}",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "name": "Nota padrão",
+      "fav": true,
+      "scope": "global",
+      "id": "id_dxvfn0q_moofewu0_s",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "Actions taken:\n1.\n2.\n3.",
+      "signature": ""
+    },
+    {
+      "id": "id_fiaunxm_moofl9lz",
+      "name": "Novo template",
+      "fav": false,
+      "content": "",
+      "steps": "",
+      "signature": "",
+      "category": "steps",
+      "slot": "steps"
+    },
+    {
+      "id": "id_orjh7qa_mooflf1z",
+      "name": "Novo template",
+      "fav": false,
+      "content": "",
+      "steps": "rwghhetr",
+      "signature": "",
+      "category": "steps",
+      "slot": "steps"
+    }
+  ],
+  "varMeta": []
+}

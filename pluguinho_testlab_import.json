@@ -1,0 +1,232 @@
+{
+  "v": "5.6.6",
+  "waitTimeout": 8000,
+  "theme": "dark",
+  "width": "normal",
+  "language": "Por",
+  "appMode": "create",
+  "firstRunDone": true,
+  "agentName": "Agente Teste",
+  "agentEmail": "agente.teste@empresa.pt",
+  "descriptionsOn": true,
+  "checksOn": true,
+  "copilotHubOn": true,
+  "showVarsBlock": true,
+  "categories": [
+    {"name": "global", "color": "#fca311"},
+    {"name": "EXO", "color": "#219ebc"},
+    {"name": "SPO / ODB", "color": "#1b4332"},
+    {"name": "DP", "color": "#5a189a"},
+    {"name": "Teams", "color": "#4a4e69"},
+    {"name": "Office", "color": "#e76f51"},
+    {"name": "Outros", "color": "#000000"}
+  ],
+  "vars": {},
+  "visibleVars": [
+    "primary_name",
+    "primary_email",
+    "primary_phone",
+    "affected_email",
+    "affected_site"
+  ],
+  "varOrder": [],
+  "varMeta": [
+    {"key": "case_name", "label": "Nome do Caso", "ph": "Ex: INC-123456"},
+    {"key": "primary_name", "label": "Nome Cliente", "ph": "Ex: Joao Silva"},
+    {"key": "primary_email", "label": "Email Cliente", "ph": "Ex: joao@email.com"},
+    {"key": "primary_phone", "label": "Telefone Cliente", "ph": "Ex: 912345678"},
+    {"key": "affected_email", "label": "Email Afetado", "ph": "Ex: conta@empresa.pt"},
+    {"key": "affected_site", "label": "Site Afetado", "ph": "Ex: Lisboa"},
+    {"key": "company_id", "label": "ID Empresa", "ph": "Ex: EMP-001"},
+    {"key": "country", "label": "Pais", "ph": "Ex: Portugal"},
+    {"key": "domain", "label": "Dominio", "ph": "Ex: empresa.pt"}
+  ],
+  "checks": [
+    {"id": "chk_01", "name": "Contato Primario", "vars": ["primary_name", "primary_email", "primary_phone"]},
+    {"id": "chk_02", "name": "Dados do Site", "vars": ["affected_site", "domain"]},
+    {"id": "chk_03", "name": "Verificacao de Acesso", "vars": ["affected_email"]}
+  ],
+  "disambiguations": [],
+  "cases": {
+    "default": {
+      "id": "default",
+      "name": "Caso Padrão",
+      "vars": {},
+      "updatedAt": "",
+      "last_email": "",
+      "last_note": ""
+    }
+  },
+  "caseId": "default",
+  "parts": {
+    "email": {"content": [], "steps": [], "signature": []},
+    "note": {"content": [], "steps": [], "signature": []}
+  },
+  "email": [
+    {
+      "id": "tpl_email_bemvindo",
+      "name": "Boas-vindas ao Cliente",
+      "fav": true,
+      "scope": "global",
+      "category": "content",
+      "slot": "content",
+      "content": "<p>Caro(a) <b>{{primary_name}}</b>,</p><br><p>Bem-vindo(a) ao nosso servico de suporte tecnico. O seu caso foi registado com sucesso.</p><br><p>Resumo do caso:</p><ul><li>Email de contacto: <b>{{primary_email}}</b></li><li>Telefone: <b>{{primary_phone}}</b></li><li>Site afetado: <b>{{affected_site}}</b></li></ul><br><p>A nossa equipa vai analisar o seu pedido e retornaremos dentro do prazo estimado.</p>",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "id": "tpl_email_resolucao",
+      "name": "Resolucao de Caso - Padrao",
+      "fav": true,
+      "scope": "global",
+      "category": "content",
+      "slot": "content",
+      "content": "<p>Caro(a) <b>{{primary_name}}</b>,</p><br><p>Segue informacao de que o seu caso foi <b>resolvido com sucesso</b>.</p><br><p><b>Detalhes da resolucao:</b></p><p>A problematica identificada no site <b>{{affected_site}}</b> foi corrigida. Todas as funcionalidades foram restauradas e verificadas pela nossa equipa.</p><br><p>Se necessitar de assistencia adicional, nao hesite em contactar-nos.</p>",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "id": "tpl_email_dados",
+      "name": "Solicitacao de Dados Adicionais",
+      "fav": false,
+      "scope": "global",
+      "category": "content",
+      "slot": "content",
+      "content": "<p>Caro(a) <b>{{primary_name}}</b>,</p><br><p>Para prosseguirmos com a resolucao do seu caso, necessitamos de alguns dados adicionais:</p><br><ul><li>Confirme o dominio afetado: <b>{{domain}}</b></li><li>Indique o pais de origem: <b>{{country}}</b></li><li>Identifique a empresa: <b>{{company_id}}</b></li></ul><br><p>Assim que recebermos these informacoes, daremos continuidade ao processo.</p>",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "id": "tpl_email_assinatura",
+      "name": "Assinatura Padrao",
+      "fav": true,
+      "scope": "global",
+      "category": "signature",
+      "slot": "signature",
+      "content": "",
+      "steps": "",
+      "signature": "<p>---</p><p><b>Equipa de Suporte Tecnico</b></p><p>Email: {{agentEmail}}</p><p>Empresa de Servicos IT</p>"
+    },
+    {
+      "id": "tpl_email_step_identificar",
+      "name": "Step - Identificar Cliente",
+      "fav": false,
+      "scope": "global",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "<p><b>1.</b> Verificar dados do cliente no sistema<br><b>2.</b> Confirmar email e telefone de contacto<br><b>3.</b> Validar site/domain afetado<br><b>4.</b> Registrar caso no sistema de tracking</p>",
+      "signature": ""
+    },
+    {
+      "id": "tpl_email_step_diagnostico",
+      "name": "Step - Diagnostico Tecnico",
+      "fav": false,
+      "scope": "EXO",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "<p><b>1.</b> Aceder ao portal de gestao EXO<br><b>2.</b> Verificar logs do servico afetado<br><b>3.</b> Identificar a causa raiz do problema<br><b>4.</b> Documentar findings no caso<br><b>5.</b> Definir plano de acao</p>",
+      "signature": ""
+    }
+  ],
+  "note": [
+    {
+      "id": "tpl_note_header_padrao",
+      "name": "Header - Registo de Contacto",
+      "fav": true,
+      "scope": "global",
+      "category": "content",
+      "slot": "content",
+      "content": "<p><b>DATA/HORA:</b> [inserir data e hora do contacto]<br><b>CANAL:</b> [telefone/email/chat]<br><b>CLIENTE:</b> {{primary_name}}<br><b>EMAIL:</b> {{primary_email}}<br><b>TELEFONE:</b> {{primary_phone}}<br><b>SITE:</b> {{affected_site}}<br><b>DOMINIO:</b> {{domain}}</p><hr>",
+      "steps": "",
+      "signature": ""
+    },
+    {
+      "id": "tpl_note_body_diagnostico",
+      "name": "Body - Diagnostico do Problema",
+      "fav": false,
+      "scope": "global",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "<p><b>DESCRICAO DO PROBLEMA:</b></p><p>[Descrever detalhadamente o problema reportado pelo cliente]</p><br><p><b>ANALISE REALIZADA:</b></p><ul><li>Verificado estado do servico: [OK/NOK]</li><li>Consultados logs do sistema: [data/hora]</li><li>Identificados erros: [listar erros encontrados]</li></ul><br><p><b>CAUSA IDENTIFICADA:</b></p><p>[Descrever a causa raiz]</p>",
+      "signature": ""
+    },
+    {
+      "id": "tpl_note_body_resolucao",
+      "name": "Body - Resolucao Aplicada",
+      "fav": false,
+      "scope": "global",
+      "category": "steps",
+      "slot": "steps",
+      "content": "",
+      "steps": "<p><b>ACOES TOMADAS:</b></p><p>1. [Primeira acao realizada]<br>2. [Segunda acao realizada]<br>3. [Terceira acao realizada]</p><br><p><b>RESULTADO:</b></p><p>[Descrever o resultado obtido]</p><br><p><b>TESTE DE VALIDACAO:</b></p><p>[Descrever como foi validado que o problema ficou resolvido]</p>",
+      "signature": ""
+    },
+    {
+      "id": "tpl_note_foot_proximo",
+      "name": "Foot - Proximos Passos",
+      "fav": true,
+      "scope": "global",
+      "category": "signature",
+      "slot": "signature",
+      "content": "",
+      "steps": "",
+      "signature": "<hr><p><b>PROXIMOS PASSOS:</b></p><p>- [Proximo passo 1]<br>- [Proximo passo 2]<br>- [Proximo passo 3]</p><br><p><b>AGENTE:</b> {{agentName}}<br><b>DATA:</b> [data de encerramento]</p>"
+    }
+  ],
+  "automations": [
+    {
+      "id": "auto_login_test",
+      "name": "Test Login ScrapeLab",
+      "steps": [
+        {
+          "type": "click",
+          "selectors": [".btn-primary"],
+          "delay": 800
+        },
+        {
+          "type": "input",
+          "selectors": ["#fi-name"],
+          "value": "Teste Automacao",
+          "delay": 600
+        },
+        {
+          "type": "input",
+          "selectors": ["#fi-email"],
+          "value": "teste@automacao.com",
+          "delay": 600
+        }
+      ]
+    },
+    {
+      "id": "auto_form_scrape",
+      "name": "Scrape Form Data",
+      "steps": [
+        {
+          "type": "click",
+          "selectors": ["#fi-name"],
+          "delay": 500
+        },
+        {
+          "type": "input",
+          "selectors": ["#fi-name"],
+          "value": "Joao Silva",
+          "delay": 600
+        },
+        {
+          "type": "click",
+          "selectors": ["#fi-email"],
+          "delay": 500
+        },
+        {
+          "type": "input",
+          "selectors": ["#fi-email"],
+          "value": "joao@empresa.pt",
+          "delay": 600
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Modo do App> Agent name  > Agent email > Visual theme >  HUD menu principal > 🎨 Gerenciar categorias 📋 Gerenciar variáveis 🧩 Gerenciar checks >Panel width > Language  >  Pacote rápido > 🧹 Limpar casos♻️ Resetar
+Modo do App> Pacote rápido > Agent name  > Agent email > HUD menu principal > Panel width > Visual theme > Language > 🎨 Gerenciar categorias 📋 Gerenciar variáveis 🧩 Gerenciar checks > 🧹 Limpar casos♻️ Resetar

@@ -1,0 +1,340 @@
+# Guia completo do Pluguinho de Templates — leitura humana
+Base usada: Pluguinho_de_templates_V1_6_5_RICH_TEXT_INLINE.txt
+
+## Visão geral
+Este plugin é um bookmarklet local, pensado para abrir uma interface própria sobre a página atual, guardar dados no navegador e acelerar os fluxos de **casos, templates, emails e notas**. A arquitetura é toda orientada a **storage local + modais + builders**. O coração da interface é o helper `H(...)`, que fabrica os elementos HTML, e o coração do texto rico é `CRT(...)`/`createRichTemplateEditor(...)`, que monta a toolbar e a área editável.
+
+## Como a execução acontece
+1. O bookmarklet é executado no navegador.
+2. O plugin lê preferências salvas (modo, idioma, largura, agente, email TPR, templates, casos etc.).
+3. Ele monta a UI principal por modais e painéis.
+4. Quando o usuário cria ou edita template/email/nota, o plugin usa o editor rico para guardar HTML sanitizado.
+5. Quando o usuário clica para copiar, o plugin tenta mandar **text/html + text/plain** ao clipboard, preservando negrito, links e listas quando o destino suportar.
+
+## Decisões importantes de implementação
+- **Storage local**: evita dependência externa e mantém o projeto simples de portar.
+- **Templates separados por categoria**: facilita montar emails/notas por blocos.
+- **Fallback legado**: versões novas leem campos HTML novos, mas ainda conseguem abrir templates antigos em texto puro.
+- **Editor rico unificado**: a mesma função deve servir para criar, editar, salvar e reutilizar conteúdo rico.
+- **Clipboard duplo**: sempre que possível, enviar `text/plain` e `text/html` ao mesmo tempo.
+
+## Leitura por blocos (o que cada grupo faz e por quê)
+
+### Configuração visual e preferências
+- **panelWidthPreset**: helper interno de suporte ao fluxo principal do plugin.
+- **panelWidthPx**: helper interno de suporte ao fluxo principal do plugin.
+- **applyPanelWidthPreset**: helper interno de suporte ao fluxo principal do plugin.
+- **setPanelWidthPreset**: altera estado/configuração de PanelWidthPreset e mantém consistência da interface.
+- **appLang**: retorna o idioma atual da interface.
+- **setAppLang**: salva idioma e repinta a interface.
+- **getAgentName**: lê o nome do agente salvo.
+- **setAgentName**: salva o nome do agente.
+- **getTprEmail**: lê o email TPR salvo.
+- **setTprEmail**: salva o email TPR.
+- **pluginMode**: lê o modo atual do plugin (agent/normal/dp).
+- **setPluginMode**: salva o modo atual do plugin e dispara atualização visual.
+- **isAdvancedMode**: trata leitura, gravação ou reflexo visual do modo atual do plugin.
+- **setAdvancedMode**: altera estado/configuração de AdvancedMode e mantém consistência da interface.
+- **appTitle**: monta o título amigável do plugin conforme idioma e modo.
+- **openGeneralSettings**: abre a central geral de configurações do plugin.
+- **modeBtn**: trata leitura, gravação ou reflexo visual do modo atual do plugin.
+- **paintMode**: trata leitura, gravação ou reflexo visual do modo atual do plugin.
+- **langBtn**: trata idioma e textos visíveis da interface.
+- **paintLang**: trata idioma e textos visíveis da interface.
+- **paintWidth**: helper interno de suporte ao fluxo principal do plugin.
+- **currentModeLabel**: trata leitura, gravação ou reflexo visual do modo atual do plugin.
+- **getEntitlementRoot**: lê o valor atual de EntitlementRoot a partir do estado ou storage.
+- **selectContingencyEntitlementFlow**: helper interno de suporte ao fluxo principal do plugin.
+- **buildFullSettingsBundle**: helper interno de suporte ao fluxo principal do plugin.
+- **exportFullSettingsBundle**: helper interno de suporte ao fluxo principal do plugin.
+- **applyFullSettingsBundle**: helper interno de suporte ao fluxo principal do plugin.
+- **importFullSettingsBundle**: helper interno de suporte ao fluxo principal do plugin.
+- **openEmailTemplateSettings**: abre a tela de criação/edição dos templates de email.
+- **openNoteTemplateSettings**: abre a tela de criação/edição dos templates de notas.
+- **applyUiComplexityMode**: trata leitura, gravação ou reflexo visual do modo atual do plugin.
+
+### Storage, casos e estado local
+- **computeCaseExpiryIso**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **markCaseAutoExpiry**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **migrateRoot**: helper interno de suporte ao fluxo principal do plugin.
+- **saveRoot**: salva no storage a estrutura usada por Root.
+- **loadRoot**: carrega do storage a estrutura usada por Root.
+- **ensureCase**: garante estrutura mínima de caso antes de ler/escrever dados.
+- **currentCaseData**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **setSelected**: altera estado/configuração de Selected e mantém consistência da interface.
+- **getSelected**: lê o valor atual de Selected a partir do estado ou storage.
+- **allCaseIds**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **createManualCaseLocal**: cria um caso local/manual quando não vem do fluxo automático.
+- **openCaseVariablesModal**: abre o editor de variáveis do caso e permite salvar campos manuais.
+- **handleCaseRefresh**: recarrega informações do caso e refresca a interface.
+- **activeTabCase**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **visibleCaseCandidates**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **pageCase**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **CASE**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **mergeImported**: helper interno de suporte ao fluxo principal do plugin.
+- **deleteCurrentCase**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **caseFriendlyLabel**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **buildCaseDataClipboardText**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **openCopilotHubCase**: abre o modal/fluxo CopilotHubCase e orquestra a UI dessa área.
+- **setPendingAutoImport**: altera estado/configuração de PendingAutoImport e mantém consistência da interface.
+- **getPendingAutoImport**: lê o valor atual de PendingAutoImport a partir do estado ou storage.
+- **tryAutoImportFromClipboard**: trata cópia para área de transferência e compatibilidade entre texto simples e rico.
+- **openNewCaseAction**: abre o modal/fluxo NewCaseAction e orquestra a UI dessa área.
+- **getPrimaryContactRoot**: lê o valor atual de PrimaryContactRoot a partir do estado ou storage.
+- **fillAdditionalCaseInformationFlow**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **mergeEmailTemplatePayload**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **mergeNoteTemplatePayload**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **scanTemplateImportConflicts**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **openTemplateImportConflictsModal**: abre o modal/fluxo TemplateImportConflictsModal e orquestra a UI dessa área.
+- **finalizeImport**: helper interno de suporte ao fluxo principal do plugin.
+- **clearAllStoredCases**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **emailCaseNumber**: trata alguma etapa específica do fluxo de emails do plugin.
+- **selectedAdminForNote**: trata alguma etapa específica do fluxo de notas do plugin.
+- **getSelectedAdminIndexForCase**: lê o valor atual de SelectedAdminIndexForCase a partir do estado ou storage.
+- **setSelectedAdminIndexForCase**: altera estado/configuração de SelectedAdminIndexForCase e mantém consistência da interface.
+- **ensureCaseDrafts**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **getCaseDraft**: lê o valor atual de CaseDraft a partir do estado ou storage.
+- **saveCaseDraft**: salva no storage a estrutura usada por CaseDraft.
+- **ensureSelected**: helper interno de suporte ao fluxo principal do plugin.
+- **buildCasePayload**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **runCaseCreation**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **moveCaseDataTarget**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+- **openCreateCaseModal**: abre o modal/fluxo CreateCaseModal e orquestra a UI dessa área.
+- **doImport**: helper interno de suporte ao fluxo principal do plugin.
+- **importPayload**: helper interno de suporte ao fluxo principal do plugin.
+- **runDeleteCurrentCaseFlow**: trata alguma etapa ligada ao caso selecionado e seu contexto local.
+
+### Normalização e dados do caso
+- **secLabel**: helper interno de suporte ao fluxo principal do plugin.
+- **nearLabel**: helper interno de suporte ao fluxo principal do plugin.
+- **looksLikePhone**: helper interno de suporte ao fluxo principal do plugin.
+- **looksLikeDomain**: trata dados de domínio/tenant e sua exibição.
+- **isNoiseName**: helper interno de suporte ao fluxo principal do plugin.
+- **clean**: helper interno de suporte ao fluxo principal do plugin.
+- **niceName**: helper interno de suporte ao fluxo principal do plugin.
+- **partnerText**: helper interno de suporte ao fluxo principal do plugin.
+- **partnerCannotHelpReason**: helper interno de suporte ao fluxo principal do plugin.
+- **saneDetails**: helper interno de suporte ao fluxo principal do plugin.
+- **saneAdmin**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **bestOpeningDomain**: trata dados de domínio/tenant e sua exibição.
+- **totalGAs**: helper interno de suporte ao fluxo principal do plugin.
+- **totalLicMeta**: helper interno de suporte ao fluxo principal do plugin.
+- **totalLic**: helper interno de suporte ao fluxo principal do plugin.
+- **verifiedVanity**: helper interno de suporte ao fluxo principal do plugin.
+- **adminLabel**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **defaultAdminIndex**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **compactAdminLine**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **buildCompactContext**: helper interno de suporte ao fluxo principal do plugin.
+- **getLabelledText**: lê o valor atual de LabelledText a partir do estado ou storage.
+- **emailCategoryLabel**: trata alguma etapa específica do fluxo de emails do plugin.
+- **emailStepTechLabel**: trata alguma etapa específica do fluxo de emails do plugin.
+- **typeLabel**: helper interno de suporte ao fluxo principal do plugin.
+- **cleanupResolvedTemplateText**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **cleanupEmailPreviewText**: trata alguma etapa específica do fluxo de emails do plugin.
+- **noteCategoryLabel**: trata alguma etapa específica do fluxo de notas do plugin.
+- **domainAuthType**: trata dados de domínio/tenant e sua exibição.
+- **otherAdminsUpnList**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **renderAdminOptions**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **fillAdminSelect**: normaliza ou exibe dados de administradores/contatos do tenant.
+- **cleanup**: helper interno de suporte ao fluxo principal do plugin.
+
+### Templates, builders e variáveis
+- **getBuiltInTemplateMeta**: lê o valor atual de BuiltInTemplateMeta a partir do estado ou storage.
+- **cloneEmailTemplates**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **cloneNoteTemplates**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **emptyEmailTemplates**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **ensureEmailTemplatesShape**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **ensureNoteTemplatesShape**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **loadEmailTemplates**: carrega templates de email do storage.
+- **saveEmailTemplates**: salva templates de email no storage.
+- **loadNoteTemplates**: carrega templates de nota do storage.
+- **saveNoteTemplates**: salva templates de nota no storage.
+- **defaultEmailStepTechList**: trata alguma etapa específica do fluxo de emails do plugin.
+- **ensureEmailStepTechList**: trata alguma etapa específica do fluxo de emails do plugin.
+- **loadEmailStepTechList**: carrega do storage a estrutura usada por EmailStepTechList.
+- **saveEmailStepTechList**: salva no storage a estrutura usada por EmailStepTechList.
+- **emailStepTechOptions**: trata alguma etapa específica do fluxo de emails do plugin.
+- **normalizeEmailStepTech**: trata alguma etapa específica do fluxo de emails do plugin.
+- **inferEmailStepTech**: trata alguma etapa específica do fluxo de emails do plugin.
+- **openEmailStepTechManagerModal**: abre o modal/fluxo EmailStepTechManagerModal e orquestra a UI dessa área.
+- **normTemplateText**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **countEmailTemplates**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **emailConflictSignature**: trata alguma etapa específica do fluxo de emails do plugin.
+- **noteConflictSignature**: trata alguma etapa específica do fluxo de notas do plugin.
+- **sameEmailConflictContent**: trata alguma etapa específica do fluxo de emails do plugin.
+- **sameNoteConflictContent**: trata alguma etapa específica do fluxo de notas do plugin.
+- **emailConflictMetadataDiff**: trata alguma etapa específica do fluxo de emails do plugin.
+- **noteConflictMetadataDiff**: trata alguma etapa específica do fluxo de notas do plugin.
+- **countEmails**: trata alguma etapa específica do fluxo de emails do plugin.
+- **lineHasTemplateVars**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **emailPrimaryName**: trata alguma etapa específica do fluxo de emails do plugin.
+- **emailReplaceVars**: substitui variáveis dentro dos templates de email.
+- **buildEmailPreview**: trata alguma etapa específica do fluxo de emails do plugin.
+- **emailTemplateCard**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **emailModalShell**: trata alguma etapa específica do fluxo de emails do plugin.
+- **renderNoteTemplateSelect**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **getTemplateMeta**: lê o valor atual de TemplateMeta a partir do estado ou storage.
+- **inferNoteCategory**: trata alguma etapa específica do fluxo de notas do plugin.
+- **noteVarContext**: monta o contexto de variáveis usado nas notas.
+- **replaceBraceVars**: helper interno de suporte ao fluxo principal do plugin.
+- **noteReplaceVars**: trata alguma etapa específica do fluxo de notas do plugin.
+- **buildNotePreview**: trata alguma etapa específica do fluxo de notas do plugin.
+- **openEmailBuilderModal**: abre o construtor final de email, monta blocos e permite copiar.
+- **renderEmailBuilderVars**: trata alguma etapa específica do fluxo de emails do plugin.
+- **currentTemplates**: trata criação, leitura, organização ou persistência dos templates do plugin.
+- **openNoteBuilderModal**: abre o construtor final de nota, monta blocos e permite copiar.
+- **renderNoteBuilderVars**: trata alguma etapa específica do fluxo de notas do plugin.
+- **clearAllNote**: trata alguma etapa específica do fluxo de notas do plugin.
+
+### Editor rico e clipboard
+- **copyText**: faz cópia simples para a área de transferência como fallback.
+- **textToClipboardHtml**: transforma texto simples em HTML básico para clipboard.
+- **copyRichText**: faz cópia rica correta, enviando text/plain e text/html ao clipboard.
+- **R2T**: converte HTML rico em texto simples legível para fallback de cópia.
+- **EHT**: escapa texto simples para HTML seguro.
+- **RHTML**: normaliza valor para HTML rico dentro do editor.
+- **CMD**: executa comandos do editor rico (bold, italic, underline, listas etc.).
+- **LINK**: cria ou remove links no editor rico.
+- **COMP**: adapta o editor rico para se comportar como campo com value/select.
+- **CRT**: editor rico base (toolbar + área contentEditable) usado como motor visual central.
+
+### Automação de Copilot / Hub / SAP / dashboard
+- **copilotTab**: helper interno de suporte ao fluxo principal do plugin.
+- **hubCtx**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubTab**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubCtx**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubCaretEnd**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubKc**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubTypeDigits**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubClickSend**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **copilotHubFireEnter**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubClickBurst**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **copilotHubCurrentTopicEl**: helper interno de suporte ao fluxo principal do plugin.
+- **copilotHubOpenCurrentTopic**: helper interno de suporte ao fluxo principal do plugin.
+- **pollTopic**: helper interno de suporte ao fluxo principal do plugin.
+- **pollHub**: helper interno de suporte ao fluxo principal do plugin.
+- **submitSingleMessage**: helper interno de suporte ao fluxo principal do plugin.
+- **waitBox**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **armGestureFallback**: helper interno de suporte ao fluxo principal do plugin.
+- **clickEl**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **waitFor**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **clickByExactText**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **resolveLookupCandidates**: helper interno de suporte ao fluxo principal do plugin.
+- **sendKey**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **isSapApplied**: helper interno de suporte ao fluxo principal do plugin.
+- **setLookupValue**: altera estado/configuração de LookupValue e mantém consistência da interface.
+- **setLookupValueBySearchAndEnter**: altera estado/configuração de LookupValueBySearchAndEnter e mantém consistência da interface.
+- **ensureDashboard**: helper interno de suporte ao fluxo principal do plugin.
+- **selectSapPath**: helper interno de suporte ao fluxo principal do plugin.
+- **clickPrimarySearch**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **waitForBypassConfirmed**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **clickBlueBypassWithFallback**: é um helper de automação para interagir com a página e reduzir cliques manuais.
+- **openSimpleMessageModal**: abre o modal/fluxo SimpleMessageModal e orquestra a UI dessa área.
+- **poll**: helper interno de suporte ao fluxo principal do plugin.
+
+### DOM, utilidades e infraestrutura
+- **N**: atalho interno para leitura/normalização curta usado em trechos utilitários.
+- **T**: atalho interno para transformação curta usado em helpers genéricos.
+- **VIS**: helper visual rápido para alternar exibição/visibilidade de elementos.
+- **D**: helper curto para buscar/normalizar dados em blocos pequenos.
+- **Q**: helper curto de consulta ao DOM.
+- **C**: helper curto para clonagem/construção rápida de valores.
+- **H**: fábrica principal de elementos HTML; quase toda a interface nasce daqui.
+- **secName**: helper interno de suporte ao fluxo principal do plugin.
+- **secIcon**: helper interno de suporte ao fluxo principal do plugin.
+- **field**: helper interno de suporte ao fluxo principal do plugin.
+- **parsePrimary**: helper interno de suporte ao fluxo principal do plugin.
+- **gv**: helper interno de suporte ao fluxo principal do plugin.
+- **getChecks**: lê o valor atual de Checks a partir do estado ou storage.
+- **escapeHtml**: normaliza ou produz HTML usado internamente pelo editor/clipboard.
+- **setEditorText**: altera estado/configuração de EditorText e mantém consistência da interface.
+- **step**: helper interno de suporte ao fluxo principal do plugin.
+- **sleep**: helper interno de suporte ao fluxo principal do plugin.
+- **actionable**: helper interno de suporte ao fluxo principal do plugin.
+- **setValue**: altera estado/configuração de Value e mantém consistência da interface.
+- **setTA**: altera estado/configuração de TA e mantém consistência da interface.
+- **byExactText**: helper interno de suporte ao fluxo principal do plugin.
+- **byContainsText**: helper interno de suporte ao fluxo principal do plugin.
+- **fail**: helper interno de suporte ao fluxo principal do plugin.
+- **selectFirstPrimaryResultIfAny**: helper interno de suporte ao fluxo principal do plugin.
+- **findBypassToggle**: helper interno de suporte ao fluxo principal do plugin.
+- **findBypassDialog**: helper interno de suporte ao fluxo principal do plugin.
+- **findBlueBypassButton**: helper interno de suporte ao fluxo principal do plugin.
+- **selectBypassReason**: helper interno de suporte ao fluxo principal do plugin.
+- **enableBypassFlow**: helper interno de suporte ao fluxo principal do plugin.
+- **preparePrimaryContactFlow**: helper interno de suporte ao fluxo principal do plugin.
+- **createNewContactFlow**: helper interno de suporte ao fluxo principal do plugin.
+- **applyConflictResolutionsToPayload**: helper interno de suporte ao fluxo principal do plugin.
+- **previewText**: helper interno de suporte ao fluxo principal do plugin.
+- **sideBox**: helper interno de suporte ao fluxo principal do plugin.
+- **downloadTextFile**: helper interno de suporte ao fluxo principal do plugin.
+- **chooseTextFile**: helper interno de suporte ao fluxo principal do plugin.
+- **exportStamp**: helper interno de suporte ao fluxo principal do plugin.
+- **p**: helper interno de suporte ao fluxo principal do plugin.
+- **openConfirmActionModal**: abre o modal/fluxo ConfirmActionModal e orquestra a UI dessa área.
+- **factoryResetAllData**: helper interno de suporte ao fluxo principal do plugin.
+- **pad2**: helper interno de suporte ao fluxo principal do plugin.
+- **todayDateObj**: helper interno de suporte ao fluxo principal do plugin.
+- **formatTodayDate**: helper interno de suporte ao fluxo principal do plugin.
+- **formatTodayDateIso**: helper interno de suporte ao fluxo principal do plugin.
+- **ensureUiPrefs**: helper interno de suporte ao fluxo principal do plugin.
+- **formatMultilineValue**: helper interno de suporte ao fluxo principal do plugin.
+- **B**: helper interno de suporte ao fluxo principal do plugin.
+- **esc**: helper interno de suporte ao fluxo principal do plugin.
+- **collectState**: helper interno de suporte ao fluxo principal do plugin.
+- **persist**: helper interno de suporte ao fluxo principal do plugin.
+- **setAutoText**: altera estado/configuração de AutoText e mantém consistência da interface.
+- **generatedPreview**: helper interno de suporte ao fluxo principal do plugin.
+- **filteredItems**: helper interno de suporte ao fluxo principal do plugin.
+- **renderTechSelector**: helper interno de suporte ao fluxo principal do plugin.
+- **groupBox**: helper interno de suporte ao fluxo principal do plugin.
+- **bindCheckboxes**: helper interno de suporte ao fluxo principal do plugin.
+- **renderGroups**: helper interno de suporte ao fluxo principal do plugin.
+- **clearAll**: helper interno de suporte ao fluxo principal do plugin.
+- **currentItems**: helper interno de suporte ao fluxo principal do plugin.
+- **currentIsSteps**: helper interno de suporte ao fluxo principal do plugin.
+- **currentEditorTech**: helper interno de suporte ao fluxo principal do plugin.
+- **findCurrent**: helper interno de suporte ao fluxo principal do plugin.
+- **renderTechFields**: helper interno de suporte ao fluxo principal do plugin.
+- **renderTabs**: helper interno de suporte ao fluxo principal do plugin.
+- **moveItem**: helper interno de suporte ao fluxo principal do plugin.
+- **listItemHtml**: normaliza ou produz HTML usado internamente pelo editor/clipboard.
+- **renderList**: helper interno de suporte ao fluxo principal do plugin.
+- **loadEditor**: carrega do storage a estrutura usada por Editor.
+- **saveCurrent**: salva no storage a estrutura usada por Current.
+- **renderAll**: helper interno de suporte ao fluxo principal do plugin.
+- **syncAdvanced**: helper interno de suporte ao fluxo principal do plugin.
+- **renderEditor**: helper interno de suporte ao fluxo principal do plugin.
+- **upsert**: helper interno de suporte ao fluxo principal do plugin.
+- **runStep**: helper interno de suporte ao fluxo principal do plugin.
+- **go**: helper interno de suporte ao fluxo principal do plugin.
+- **status**: helper interno de suporte ao fluxo principal do plugin.
+- **section**: helper interno de suporte ao fluxo principal do plugin.
+- **row**: helper interno de suporte ao fluxo principal do plugin.
+- **fullBtn**: helper interno de suporte ao fluxo principal do plugin.
+- **halfBtn**: helper interno de suporte ao fluxo principal do plugin.
+- **refreshGa**: helper interno de suporte ao fluxo principal do plugin.
+- **paint**: helper interno de suporte ao fluxo principal do plugin.
+- **refresh**: helper interno de suporte ao fluxo principal do plugin.
+- **savePrimary**: salva no storage a estrutura usada por Primary.
+- **openAssistHealth**: abre o modal/fluxo AssistHealth e orquestra a UI dessa área.
+- **mm**: helper interno de suporte ao fluxo principal do plugin.
+- **mu**: helper interno de suporte ao fluxo principal do plugin.
+- **applyAppIdioma**: helper interno de suporte ao fluxo principal do plugin.
+
+## Fluxo recomendado para portar para outra instância
+1. Primeiro portar os **helpers-base**: `H`, helpers de storage, helpers de modo/idioma e helpers de clipboard.
+2. Depois portar o **editor rico** (`CRT` + `createRichTemplateEditor`) e garantir que ele salve HTML.
+3. Em seguida portar as telas de **templates** (email e nota), sempre lendo e gravando HTML.
+4. Depois portar os **builders** de criar email/criar nota, reaproveitando os mesmos templates ricos.
+5. Por fim, portar a parte de casos/automação que for realmente necessária na nova instância.
+
+## Checklist de implementação correta
+- Não usar `textarea` para os campos principais de templates quando a meta for texto rico.
+- Salvar email em `html` e nota em `templateHtml` / `extraPromptHtml` (ou um padrão equivalente).
+- Na leitura, aceitar fallback legado para `text`, `template` e `extraPrompt`.
+- No botão **OK**, copiar com função rica que trate HTML real e não deixe entidades como `&lt;br&gt;` escaparem.
+- Manter a UX amigável: mensagens claras, botões simples, sem exigir edição manual de código do usuário.
+
+## Observação final
+Este arquivo é um **guia humano** para você abrir em outra instância e pedir implementação com contexto suficiente. Ele não substitui um code review linha a linha, mas já entrega **arquitetura, intenção e função por função** em linguagem simples.
